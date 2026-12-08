@@ -37,3 +37,5 @@ The Pages workflow refreshes on main pushes, manual runs and UTC cron `37 10 * *
 Scheduled runs publish the fresh build directly to Pages. To update the offline edition, commit a checked local refresh.
 
 The fixed chartStreets list starts with the 60 names with the most retained rows across the launch files. Edit that list to expand the small annual.json export for Data Drawer. Absent street-years in a covered year have zero matching rows.
+
+Select an address or type # followed by a house number for an exact match and its complete history. The Data Drawer link compares unfiltered street totals for supported names.

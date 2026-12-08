@@ -49,6 +49,11 @@ def run():
             t.locator("#blocks summary").first.click()
             t.locator("#blocks details[open] a").first.wait_for()
             assert "2005" in t.url
+            t.locator("#blocks h3 a").first.click()
+            assert t.locator("#blocks article").count() == 1
+            assert t.input_value("#q").startswith("#")
+            t.locator("#blocks details[open] a").first.wait_for()
+            assert "id=MAIN+ST" in t.locator("#history").get_attribute("href")
             assert not errors, errors
             assert not t.locator("#error").inner_text()
             assert t.evaluate("document.documentElement.scrollWidth<=innerWidth+1")

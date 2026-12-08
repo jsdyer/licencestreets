@@ -124,7 +124,10 @@ Promise.all([data(), data("config.json"), data("data/status.json")])
         hits = rows.filter(
           (r) =>
             (!st.value || st.value === r[6]) &&
-            (!needle || norm(r.slice(1, 6).join(" ")).includes(needle)),
+            (!needle ||
+              (needle.startsWith("#")
+                ? norm(r[1]) === needle.slice(1)
+                : norm(r.slice(1, 6).join(" ")).includes(needle))),
         ),
         totals = {};
       for (let r of hits) totals[r[0]] = (totals[r[0]] || 0) + 1;
@@ -148,7 +151,21 @@ Promise.all([data(), data("config.json"), data("data/status.json")])
           return z;
         }),
       );
+      const history = $("history");
+      const params = new URLSearchParams({ drawer: "streets" });
+      if (c.chartStreets.includes(street)) {
+        params.set("id", street);
+        params.set("from", Math.min(+a.value, +b.value) + "-01");
+        params.set("to", Math.max(+a.value, +b.value) + "-01");
+        history.textContent =
+          "Compare all " +
+          street +
+          " licence rows with another street in Data Drawer";
+      } else history.textContent = "Compare 60 selected streets in Data Drawer";
+      history.href = "https://coolcode.ca/datadrawer/?" + params + "#explore";
       let groups = M.group(hits, +a.value, +b.value, f.value);
+      if (needle.startsWith("#") && !groups.length && !f.value && hits.length)
+        groups = [[hits[0][1], [[], []]]];
       $("count").textContent =
         num(groups.length) + " addresses · " + a.value + " and " + b.value;
       $("more").hidden = groups.length <= limit;
@@ -165,13 +182,15 @@ Promise.all([data(), data("config.json"), data("data/status.json")])
                   el("div", cls("span", "tag", String(r[0])), record(r)),
                 );
           };
+          if (needle.startsWith("#")) d.open = true;
           let url =
-            "#" + new URLSearchParams({ street, a: a.value, b: b.value, q: h });
+            "#" +
+            new URLSearchParams({ street, a: a.value, b: b.value, q: "#" + h });
           let address = link(h + " " + street, url);
           address.onclick = (ev) => {
             if (ev.ctrlKey || ev.metaKey) return;
             ev.preventDefault();
-            q.value = h;
+            q.value = "#" + h;
             st.value = f.value = "";
             draw();
             $("count").scrollIntoView();
