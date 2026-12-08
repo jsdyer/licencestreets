@@ -1,0 +1,10 @@
+{
+  "street": "W BROADWAY",
+  "from": 1998,
+  "to": 2025,
+  "files": [
+    ["business-licences", 2024, 9999],
+    ["business-licences-2013-to-2024", 2013, 2023],
+    ["business-licences-1997-to-2012", 1997, 2012]
+  ]
+}

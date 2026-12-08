@@ -1,16 +1,26 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "licencestreets",
+  "title": "Licence Streets",
+  "description": "Choose a Vancouver street and compare two licence years, one address at a time. Follow a storefront through the city’s annual records.",
+  "category": "places",
+  "tags": [
+    "Vancouver",
+    "street",
+    "business",
+    "licence",
+    "history",
+    "shops",
+    "storefronts",
+    "addresses",
+    "openings"
+  ],
+  "icon": "building-2",
+  "url": "/licencestreets/",
+  "source": "https://github.com/jsdyer/licencestreets",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "City of Vancouver business licence files cover three overlapping publication periods."
   }
 }
