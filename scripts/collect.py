@@ -86,6 +86,12 @@ def run():
         OUT / "index.json",
         dict(streets=idx, totals=dict(sorted(totals.items())), urls=urls),
     )
+    summary = {
+        name: dict(sorted(collections.Counter(r[0] for r in street[name]).items()))
+        for name in cfg["chartStreets"]
+        if name in street
+    }
+    write(OUT / "annual.json", dict(years=sorted(totals), streets=summary))
     status(sum(totals.values()), streets=len(idx))
 
 

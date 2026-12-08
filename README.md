@@ -35,3 +35,5 @@ Preview at http://localhost:8000/. The build uses the checked-in edition offline
 
 The Pages workflow refreshes on main pushes, manual runs and UTC cron `37 10 * * 6`. Run `python3 scripts/collect.py` before building to refresh locally. The separate schedule guard and CoolCode watchdog cover pages.yml. Update their registrations and the hub documentation if the schedule or paths change. Inspect data/status.json for the actual check time.
 Scheduled runs publish the fresh build directly to Pages. To update the offline edition, commit a checked local refresh.
+
+The fixed chartStreets list starts with the 60 names with the most retained rows across the launch files. Edit that list to expand the small annual.json export for Data Drawer. Absent street-years in a covered year have zero matching rows.
