@@ -7,3 +7,7 @@ node_modules/
 .env.*
 !.env.example
 /browser-checks/
+
+# Keep the provincial workbook and source archives outside the project.
+*.[xX][lL][sS]*
+*.[zZ][iI][pP]

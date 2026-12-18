@@ -1,7 +1,7 @@
 {
   "id": "licencestreets",
   "title": "Licence Streets",
-  "description": "Choose a Vancouver street and compare two licence years, one address at a time. Follow a storefront through the city’s annual records.",
+  "description": "Follow a Vancouver storefront through annual business licences, or compare BC liquor licences by community and type.",
   "category": "places",
   "tags": [
     "Vancouver",
@@ -12,7 +12,12 @@
     "shops",
     "storefronts",
     "addresses",
-    "openings"
+    "openings",
+    "British Columbia",
+    "liquor",
+    "brewery",
+    "winery",
+    "distillery"
   ],
   "icon": "building-2",
   "url": "/licencestreets/",
@@ -21,6 +26,6 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "City of Vancouver business licence files cover three overlapping publication periods."
+    "detail": "Vancouver business licence files cover three overlapping periods. The separate BC liquor directory uses dated provincial listings and BC Gazetteer places."
   }
 }

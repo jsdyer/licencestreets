@@ -110,6 +110,11 @@ def build(root=ROOT):
         index = stage / "index.html"
         page = index.read_text(encoding="utf-8")
         common = read_common_pages(root)
+        if any(p.suffix.lower() in {".xls", ".xlsx", ".xlsm", ".xlsb", ".zip"} for p in stage.rglob("*")):
+            raise ValueError("Keep source workbooks outside web/")
+        if any(q["slug"] == "bc" for q in common):
+            import bc
+            bc.verify(stage / "data/bc")
         links = ' · '.join(f'<a href="./{entry["slug"]}/">{escape(entry["title"])}</a>' for entry in common)
         marker = "<!-- common-use-links -->"
         if common and marker not in page:

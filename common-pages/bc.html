@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-CA" data-theme="custom">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="{{DESCRIPTION}}">
+  <meta name="referrer" content="no-referrer">
+  <title>Find BC liquor licences and compare breweries, wineries and distilleries · Licence Streets</title>
+  <link rel="icon" href="{{ASSET_PREFIX}}mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ASSET_PREFIX}}style.css">
+  <link rel="stylesheet" href="{{ASSET_PREFIX}}bc.css">
+  <script type="module" src="{{ASSET_PREFIX}}bc.mjs"></script>
+  {{VISIT_COUNTER}}
+</head>
+<body data-tool-id="{{TOOL_ID}}">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="frame">
+      <nav aria-label="Licence Streets">
+        <a href="../">← Vancouver business licences</a>
+        <a href="https://coolcode.ca/">CoolCode.ca</a>
+      </nav>
+      <div class="kicker">Licence Streets · Provincial directory</div>
+      <h1><img src="../mark.svg" width="44" height="44" alt="">{{TITLE}}</h1>
+      <p class="intro">{{DESCRIPTION}}</p>
+      {{COMMITMENTS}}
+    </div>
+  </header>
+  <main class="frame" id="main" data-no-coolcode-discovery>
+    <div id="error" role="alert"></div>
+    <div class="status row">
+      <strong id="edition">Loading the saved BC directory…</strong>
+      <a href="#directory">Find a licence ↓</a>
+      <a href="#method">Sources and limits</a>
+    </div>
+    <noscript>Interactive comparisons need JavaScript. The provincial files are linked below.</noscript>
+    <div id="app" hidden>
+      <section aria-labelledby="compare-title">
+        <div class="row title-row">
+          <h2 id="compare-title">Compare communities</h2>
+          <label id="editions" hidden>Edition<select id="date"></select></label>
+          <button class="soft" id="clear">Show all BC licences</button>
+        </div>
+        <p class="fine" id="flagged" hidden></p>
+        <div class="fields">
+          <label>Licence type or subcategory<select id="type"></select></label>
+          <label>Address city<select id="city"></select></label>
+          <label>Compare with<select id="other"></select></label>
+        </div>
+        <div class="row" id="examples" aria-label="Province-wide licence counts"></div>
+        <div id="comparison" aria-live="polite"></div>
+        <p class="fine">Each bar shows the selected share of all licence numbers under that city label. The address city can span multiple jurisdictions. Select a figure to see the licence rows.</p>
+      </section>
+      <section aria-labelledby="map-title">
+        <div class="row title-row">
+          <h2 id="map-title">Licence counts by address city</h2>
+          <label>Map view<select id="extent">
+            <option value="bc">British Columbia</option>
+            <option value="south">Southern BC</option>
+            <option value="lower">Lower Mainland</option>
+            <option value="island">Southern Vancouver Island</option>
+            <option value="interior">Okanagan</option>
+            <option value="north">Northern BC</option>
+          </select></label>
+        </div>
+        <div class="map-columns">
+          <div>
+            <div id="plot" aria-hidden="true"></div>
+            <p id="point" role="status"></p>
+            <p class="fine" id="coverage"></p>
+          </div>
+          <div>
+            <label>Look up a city in the ranking<input type="search" id="city-query" placeholder="Try Langley or Oliver" autocomplete="off"></label>
+            <p class="fine">All BC city labels in the selected category. Choose one to change the first comparison.</p>
+            <div id="ranking" class="list" tabindex="0" role="region" aria-label="Select an address city by licence count"></div>
+          </div>
+        </div>
+        <p class="fine">Points mark BC Gazetteer place names only. Larger circles represent more licence numbers in this view. Green marks the first city and rust the comparison city. Cities without a reliable name match remain in the ranking. Changing the map view keeps the same province-wide ranking.</p>
+        <p class="fine">Contains information licensed under the <a href="https://www2.gov.bc.ca/gov/content/data/policy-standards/data-policies/open-data/open-government-licence-bc">Open Government Licence – British Columbia</a>. Place names from the <a href="https://catalogue.data.gov.bc.ca/dataset/bc-gazetteer">BC Gazetteer</a> · August 12, 2026. Outline by <a href="https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-1-states-provinces/">Natural Earth</a>.</p>
+      </section>
+      <section id="directory" aria-labelledby="results-heading">
+        <h2 id="results-heading">Find a licence</h2>
+        <div class="row">
+          <p id="scope"></p>
+          <a href="#compare-title">Change city or category ↑</a>
+          <button id="show-all" class="soft">Search all BC licences</button>
+        </div>
+        <div class="fields">
+          <label>Establishment or licence number<input type="search" id="query" placeholder="Try a name or #308552" autocomplete="off"></label>
+          <label>Local government or First Nation<select id="jurisdiction"></select></label>
+        </div>
+        <p class="fine">Search uses the first city and the selected category. A licence number can include leading zeros. Enter # before a number for an exact match.</p>
+        <p id="count" role="status"></p>
+        <div id="results"></div>
+        <div class="row">
+          <button id="more">Show more licences</button>
+          <button id="export" class="soft">Save matching rows as JSON</button>
+        </div>
+        <p class="fine">Match a number to the <b>Licence Number</b> column on the first sheet of the <a class="book" href="https://www2.gov.bc.ca/gov/content/employment-business/business/liquor-regulation-licensing/liquor-licence-permits/liquor-resources-information/bc-liquor-licensed-establishment-locations">provincial workbook</a>. The province replaces its download. The saved copy below preserves the fields used here.</p>
+      </section>
+      <section id="changes">
+        <h2>What changed between editions?</h2>
+        <p id="change-note"></p>
+        <div id="change-controls" hidden>
+          <div class="fields">
+            <label>Compare against<select id="previous"></select></label>
+            <label>Numbers to inspect<select id="change"></select></label>
+          </div>
+          <div id="difference" class="list"></div>
+        </div>
+        <p class="fine">Changes describe entries in the directory. A missing number does not establish closure or enforcement. A licence can change or be replaced while an establishment continues to operate.</p>
+      </section>
+    </div>
+    <aside id="method" class="notes">
+      <h2>Source and interpretation</h2>
+      <p>The BC Liquor and Cannabis Regulation Branch publishes <a href="https://catalogue.data.gov.bc.ca/dataset/licensed-establishments-in-b-c">Licensed Establishments in B.C.</a> Use the all-establishments file on the <a href="https://www2.gov.bc.ca/gov/content/employment-business/business/liquor-regulation-licensing/liquor-licence-permits/liquor-resources-information/bc-liquor-licensed-establishment-locations">provincial downloads page</a> to check the latest listing. The separate family foodservice and proposed relocation files have different scopes.</p>
+      <p id="summary"></p>
+      <p><a id="saved" hidden>Download this dated directory (JSON)</a> · <a href="{{SOURCE_URL}}/blob/main/scripts/bc.py">Processing code</a></p>
+      <p>One row represents one licence number. A business can hold several. The province excludes pending applications. The date on the page identifies the publication. It cannot tell us when a licence began. This saved edition does not confirm current validity or opening hours.</p>
+      <p>Type comes from <b>Licence Type</b>. Winery, Brewery and Distillery are subcategories of Manufacturer. Counts of parent and child categories overlap. Wine Store is a different type from a winery. We leave missing names, cities and subcategories unassigned.</p>
+      <p>City labels come from <b>Establishment Address City</b> with letter case and spacing standardized. Spelling variations remain separate. <b>LG / IN</b> is the published jurisdiction. It can differ from the address city. We match a city to one populated place by exact name in the <a href="https://catalogue.data.gov.bc.ca/dataset/d92224ee-03ef-4904-be53-b677d8e01ac4/resource/69738aa8-2cc0-4975-aec6-4dc2e30990bf/download/bc-gazetteer-2026-08-12.csv">BC Gazetteer CSV</a>. For ambiguous names we use a reviewed jurisdiction and <a href="https://apps.gov.bc.ca/pub/bcgnws/featureTypes?outputFormat=pdf">feature type</a> match or omit the point. These are approximate community references. The directory provides no establishment coordinates.</p>
+      <p>Only the six directory columns used here are retained. We exclude holder, operator, street and postal address fields, hidden columns and other worksheets. Some business names include a location. Search text stays on your device. Links preserve selected filters or a licence number. Opening the province’s links contacts the publisher.</p>
+    </aside>
+  </main>
+  <footer class="frame">By Jeffrey Dyer · <a href="../">Vancouver street history</a> · {{ISSUE_LINK}}</footer>
+</body>
+</html>

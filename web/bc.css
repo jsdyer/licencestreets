@@ -1,0 +1,72 @@
+:root {--ocean:#e4eff2;--coast:#a2b6b7;--wine:#863522;--leaf:#116057}
+html {scroll-padding-top:12px}
+header nav {margin-bottom:.6rem}
+h1 {font-size:clamp(2rem,4vw,3.1rem)}
+header .intro {max-width:80ch}
+.status,.title-row {justify-content:space-between}
+.status strong {margin-right:auto}
+.title-row {margin-bottom:.65rem}
+.title-row h2 {margin:0}
+.title-row label {display:flex;gap:.6rem;align-items:center;font-size:.9rem}
+.title-row select {width:auto;max-width:100%}
+.soft,#examples button {font-size:.91rem;background:#f3efe6;color:var(--ink);border:1px solid #c7bda9}
+.soft:hover,#examples button:hover,#examples button[aria-pressed="true"] {background:var(--ink);border-color:var(--ink);color:white}
+#examples {margin:10px 0;gap:7px}
+#comparison,.map-columns {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+#comparison button {background:#edf4f3;border:1px solid #bdd5cd;color:var(--ink);padding:14px 18px;text-align:left}
+#comparison button:nth-child(2) {background:#fbefdf;border-color:#ebd5bf}
+#comparison button:hover {border-color:var(--ink)}
+#comparison .pair {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#comparison .big {color:var(--leaf);font-size:1.7rem}
+#comparison button:nth-child(2) .big {color:var(--wine)}
+#comparison .track {display:block;height:8px;border-radius:6px;background:#d2dedf;margin-top:9px}
+#comparison .fill {display:block;background:var(--leaf)}
+#comparison button:nth-child(2) .fill {background:var(--wine)}
+#comparison small {font-weight:500}
+.map-columns {grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px}
+#plot {background:var(--ocean);border:1px solid var(--coast);border-radius:9px;overflow:hidden}
+#plot svg {display:block;width:100%}
+#plot path {fill:#fffcf0;stroke:#83999a;stroke-width:1}
+#plot circle {fill:#37628c;stroke:#fff;stroke-width:1.1;fill-opacity:.82;cursor:pointer}
+#plot circle.current {fill:var(--leaf);stroke:#144436;stroke-width:2.4}
+#plot circle.compared {fill:var(--wine);stroke:#742114;stroke-width:2.4}
+#plot circle:hover {stroke:#111;stroke-width:2}
+#plot text {font:bold 15px system-ui,sans-serif;fill:var(--ink);stroke:var(--paper);paint-order:stroke;stroke-width:4px;pointer-events:none;stroke-linejoin:round}
+#point {font-size:.93rem;color:var(--ink);font-weight:670;min-height:2.9em}
+#coverage,.fine,.notes {color:#43505a}
+#ranking {max-height:21rem;padding-inline:5px}
+#ranking button {display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.92rem;background:white;color:var(--ink);border-color:var(--line);margin:0 0 4px;text-align:left}
+#ranking button:hover {background:#fff2dd}
+#ranking button[aria-pressed=true] {background:#17334b;color:white}
+#ranking strong {font-variant-numeric:tabular-nums}
+#scope,#count {font-weight:660}
+#results {margin:1rem 0}
+#results article {display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,.9fr);gap:12px;align-items:center;border:none;border-top:1px solid #d4d7d8;margin:0;padding:12px 4px;border-radius:0}
+#results h3 {margin:0 0 4px;font-size:1.04rem}
+#results small,#results b {display:block}
+.caution {display:block;color:var(--wine);font-size:.95rem}
+#results small {color:#475763}
+#results a {font-size:.9rem}
+#changes .list {max-height:23rem}
+@media(max-width:760px){
+  .map-columns {grid-template-columns:1fr;gap:6px}
+  #ranking {max-height:14rem}
+  #results article {grid-template-columns:1fr;gap:5px}
+  #comparison {gap:7px}
+  #comparison button {padding:11px}
+  #comparison .big {font-size:1.5rem}
+  #comparison .pair {display:grid;gap:2px;justify-content:normal}
+  .title-row label {display:block;width:100%}
+  .title-row select {width:100%}
+  #examples button {flex-grow:1}
+  #point {min-height:3.6em}
+}
+@media(max-width:370px){#comparison{grid-template-columns:1fr}}
+@media print{
+  .status a,.soft,#examples,#ranking,#more,#export,.fields,.title-row label,.map-columns>div:nth-child(2) {display:none!important}
+  .map-columns {display:block}
+  #plot {width:65%;margin:auto}
+  #comparison button {display:block}
+  #comparison,.map-columns,#results article {break-inside:avoid}
+  #results article {grid-template-columns:1fr 1fr 1fr}
+}

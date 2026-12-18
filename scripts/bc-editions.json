@@ -1,0 +1,40 @@
+{
+  "mapDigest": "eceb6c4bfcf3bd33f9330058955b716c560007ab3c6db20cdf8e76cd42219178",
+  "editions": [
+    {
+      "published": "2026-12-16",
+      "retrieved": "2026-12-18",
+      "source": "https://www2.gov.bc.ca/assets/gov/employment-business-and-economic-development/business-management/liquor-regulation-licensing/reports/all_liquor_licensed_establishments_in_bc.xlsx",
+      "sha256": "ca7d818e3fb0044f155904ced9e61be3243355b46dd190867abe1aef300c5baa",
+      "count": 10555,
+      "types": {
+        "Food Primary": 6097,
+        "Liquor Primary": 1841,
+        "Manufacturer": 829,
+        "Licensee Retail Store": 680,
+        "Agent": 441,
+        "Liquor Primary Club": 259,
+        "Rural Licensee Retail Store": 233,
+        "UBrew and UVin": 83,
+        "Wine Store": 50,
+        "Catering": 42
+      },
+      "subtypes": {
+        "": 9677,
+        "Winery": 428,
+        "Brewery": 253,
+        "Distillery": 132,
+        "BC VQA Store": 21,
+        "Co-Packer": 15,
+        "Special Wine Store": 12,
+        "Off-Site Wine Store": 11,
+        "Sacramental Wine Store": 6
+      },
+      "missingCity": 455,
+      "missingName": 442,
+      "leadingZero": 1304,
+      "testLikeNames": ["312465", "999999"],
+      "rowDigest": "0a20d81bd4acc8af4023abee409fc7114d86c1d76fcfaae63cf30b4611c11fcf"
+    }
+  ]
+}

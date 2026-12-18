@@ -1,8 +1,72 @@
+import json
 import functools, http.server, threading, shutil, os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 root = Path(__file__).resolve().parents[1]
+
+
+def check_bc(t, out, width):
+    t.locator('nav[aria-label="Common uses"] a[href="./bc/"]').click()
+    t.locator("#app").wait_for()
+    assert t.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+    # Verify the permanent reference edition even after other editions arrive.
+    if t.input_value("#date") != "2026-12-16":
+        t.select_option("#date", "2026-12-16")
+        t.locator("#app").wait_for()
+    assert "10,555" in t.inner_text("#edition")
+    assert t.locator("#comparison strong").all_text_contents() == ["16", "24"]
+    assert "393 of 428" in t.inner_text("#coverage")
+    assert "earliest" in t.inner_text("#change-note")
+    t.screenshot(path=str(out / f"bc-{width}.png"))
+    t.select_option("#extent", "interior")
+    t.locator("#plot circle.compared").first.click()
+    assert t.input_value("#city") == "KELOWNA"
+    assert t.input_value("#other") == "LANGLEY"
+    t.fill("#city-query", "Langley")
+    t.locator('#ranking button[aria-pressed=false]').filter(has_text="LANGLEY").first.click()
+    t.select_option("#type", "Brewery")
+    assert t.locator("#comparison strong").all_text_contents() == ["9", "21"]
+    assert "245 of 253" in t.inner_text("#coverage")
+    t.locator('a[href="#directory"]').click()
+    assert "type=Brewery" in t.url
+    t.select_option("#jurisdiction", "Langley - Township")
+    t.fill("#query", "CAMP beer")
+    assert "CAMP" not in t.url
+    assert t.locator("#results article").count() == 1
+    assert "Camp Beer Co." in t.inner_text("#results")
+    with t.expect_download() as f:
+        t.locator("#export").click()
+    data = json.loads(f.value.path().read_bytes())
+    assert data["published"] == "2026-12-16"
+    assert data["rows"] == [
+        ["308552", "Manufacturer", "Brewery", "Camp Beer Co.", "LANGLEY", "Langley - Township"]
+    ]
+    assert data["credit"] and data["source"] and len(data["columns"]) == 6
+    t.locator("#results a").click()
+    t.wait_for_function("document.querySelector('#query').value === '#308552'")
+    assert "id=308552" in t.url
+    t.reload()
+    t.locator("#app").wait_for()
+    assert t.locator("#results article").count() == 1
+    assert "Camp Beer Co." in t.inner_text("#results")
+    t.fill("#query", "#006903")
+    t.wait_for_function("!location.hash.includes('id=308552')", timeout=4000)
+    assert "Licence 006903" in t.inner_text("#results")
+    t.fill("#query", "#999999")
+    assert "Test-like source name" in t.inner_text("#results")
+    t.fill("#query", "<img src=x>")
+    assert t.locator("#results img").count() == 0
+    assert t.locator("#export").is_disabled()
+    t.locator("#show-all").click()
+    assert t.locator("#results article").count() == 20
+    t.locator("#more").click()
+    assert t.locator("#results article").count() == 40
+    t.select_option("#type", "Agent")
+    assert t.locator("#plot circle").count() == 0
+    assert "City not listed" in t.inner_text("#ranking")
+    assert t.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+    assert not t.inner_text("#error")
 
 
 def run():
@@ -57,6 +121,8 @@ def run():
             assert not errors, errors
             assert not t.locator("#error").inner_text()
             assert t.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+            check_bc(t, out, width)
+            assert not errors, errors
             t.close()
         b.close()
     server.shutdown()
