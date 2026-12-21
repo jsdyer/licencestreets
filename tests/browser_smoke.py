@@ -109,7 +109,24 @@ def run():
             t.screenshot(path=str(out / f"{width}.png"), full_page=True)
             t.get_by_role("button", name="MAIN ST", exact=True).click()
             t.locator("#title").filter(has_text="MAIN ST").wait_for()
-            t.select_option("#a", "2005")
+            t.select_option("#a", "1998")
+            t.select_option("#b", "2025")
+            counts = [int(t.inner_text("#"+key+" strong").replace(",", ""))
+                      for key in ("all", "first", "both", "second")]
+            assert counts[0] == sum(counts[1:]) and counts[2] > 0
+            t.click("#both")
+            assert t.input_value("#filter") == "both"
+            t.locator("#blocks h3 a").first.click()
+            t.click("#return")
+            assert t.input_value("#filter") == "both"
+            assert t.locator("#blocks h3 a").first.evaluate("el => document.activeElement === el")
+            t.click("#reset")
+            t.click("#swap")
+            assert t.input_value("#a") == "2025" and t.input_value("#b") == "1998"
+            t.click("#swap")
+            t.select_option("#target", "a")
+            t.click('[data-year="2005"]')
+            assert t.input_value("#a") == "2005" and t.input_value("#b") == "2025"
             t.locator("#blocks summary").first.click()
             t.locator("#blocks details[open] a").first.wait_for()
             assert "2005" in t.url

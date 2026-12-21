@@ -8,6 +8,14 @@ Choose a Vancouver street and compare two licence years, one address at a time. 
 Compare Main Street in 1998 and 2025, then open an address history. In BC liquor licences, compare wineries in Langley and Kelowna or look up a licence by its exact number.
 <!-- /coolcode:guide -->
 
+## Explore a Vancouver street
+
+The four counts group matching licence rows by house number on the selected street after the business and status filters. Each address counts once even when several units share a building. The two single-year counts and the count in both years add up to all addresses for distinct years. Choose a count to filter the address list. A missing row cannot establish closure.
+
+Use **Swap years** to switch the columns. The chart sets the second year by default. Choose **First year** above the chart to set the other column instead. Left and right arrow keys move between bars. Enter selects a year.
+
+Follow a house number to see its complete history. **Back to address list** restores the earlier filters and selected row in this tab. An address link opens directly at that house number.
+
 ## Coverage and privacy
 
 City of Vancouver business licence files cover three overlapping publication periods. The page links to original publishers and explains the limitations beside the results. Data entered in the controls is handled in the browser. Only non-sensitive, shareable selections use URL fragments. Following an external link contacts its publisher. The standard CoolCode aggregate counter receives the tool ID.

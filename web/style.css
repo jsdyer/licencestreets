@@ -409,3 +409,127 @@ header nav[aria-label="Common uses"] {margin-block:0 1rem}
 header nav[aria-label="Common uses"] a {display:inline-block;border:1px solid var(--accent);padding:.5rem .85rem;border-radius:.35rem;font-weight:650;text-decoration:none}
 header nav[aria-label="Common uses"] a::after {content:" →"}
 header nav[aria-label="Common uses"] a:hover {background:var(--accent);color:var(--ink)}
+
+/* The Vancouver street directory and its shop signs */
+.streetbook {
+  --ink:#17384e; --accent:#f7cd72; --bg:#edf2ef; --link:#8b371f;
+  --line:#bdccc8; --fg:#18374a; --paper:#fffefa;
+}
+.streetbook [hidden] { display:none !important }
+.streetbook .frame { width:min(92%,1240px) }
+.streetbook header {
+  background:linear-gradient(#a9d9dd, #e3f2e8 92%);
+  color:var(--ink);
+  padding:.6rem 0 0;
+  border-bottom:5px solid #244353;
+}
+.streetbook header a,.streetbook .kicker { color:var(--ink) }
+.streetbook header .frame { display:grid; grid-template-columns:1fr auto; align-items:start }
+.streetbook .storefront { grid-column:1/-1; display:grid; grid-template-columns:54% 46%; align-items:end }
+.streetbook .scene { width:100%; height:auto; align-self:end }
+.streetbook header nav { margin-block:0 .8rem; justify-content:flex-start; gap:1rem; align-items:center; min-height:42px; font-weight:650 }
+.streetbook header nav[aria-label="Common uses"] a { border:1px solid #346365; color:#154448; background:#f3fbef88; padding:.45rem .75rem }
+.streetbook header nav[aria-label="Common uses"] a:hover { background:var(--paper) }
+.streetbook .sign { align-self:center; padding:.4rem 1rem 1.3rem 0; min-width:0 }
+.streetbook .kicker { color:#1c5449; font-size:.83rem; letter-spacing:.1em }
+.streetbook h1 {
+  font:900 clamp(2.7rem,5.45vw,4.85rem)/1.05 Georgia,serif;
+  letter-spacing:-.055em; color:#14364b; margin:.15rem 0 .6rem;
+  text-shadow:0 2px #fff3ca;
+}
+.streetbook .intro { max-width:51ch; line-height:1.4; margin-bottom:.75rem }
+.streetbook main { padding-top:.7rem }
+.streetbook section,.streetbook article { border-radius:.25rem; box-shadow:0 3px 0 #112f4013 }
+.streetbook #controls { margin-top:.25rem; border-top:5px solid #22735e }
+.streetbook label { font-size:.9rem; color:var(--ink) }
+.streetbook input,.streetbook select { font-size:1rem; font-weight:450; border:1px solid #7a9791; background:#fafdfb }
+.streetbook .fields { gap:.6rem 1rem }
+.streetbook .years-picker { margin-top:.45rem; grid-template-columns:1fr auto 1fr 1.4fr }
+.streetbook #a { border-left:5px solid #993e22 }
+.streetbook #b { border-left:5px solid #206451 }
+.streetbook #swap,.streetbook #target { margin-block:.25rem; width:auto }
+.streetbook button { border-color:transparent; border-radius:.23rem; font-size:.915rem }
+.streetbook #examples { margin:.8rem 0; gap:.45rem }
+.streetbook #examples button {
+  font:700 .875rem/1.2 ui-monospace,monospace;
+  letter-spacing:.05em; background:#16604e; border:1px solid #16604e;
+  box-shadow:inset 0 0 0 3px #16604e,inset 0 0 0 4px #fffde0;
+  color:#fffde0; padding:.6rem .9rem; min-height:42px;
+}
+.streetbook #examples button:hover { text-decoration:underline; background:#0b4637 }
+.streetbook #address-stats { display:grid;grid-template-columns:repeat(4,minmax(0,1fr)); gap:.6rem }
+.streetbook #address-stats:has([hidden]) { grid-template-columns:1fr 1fr }
+.streetbook #address-stats button {
+  display:flex; flex-wrap:wrap; align-items:center; gap:.1rem .7rem;
+  text-align:left; padding:.6rem .85rem; line-height:1.2; font-weight:600;
+  background:#edf4ef; color:var(--ink); border:1.5px solid #b3c8c9;
+}
+.streetbook #address-stats button strong { font-size:1.5rem; font-variant-numeric:tabular-nums }
+.streetbook #address-stats #first { background:#ffebdb; color:#723016 }
+.streetbook #address-stats #second { background:#d9eee5; color:#145949 }
+.streetbook #address-stats button:is(:hover,[aria-pressed=true]) { border-color:#17384e; box-shadow:inset 0 0 0 2px #17384e }
+.streetbook #address-stats button[aria-pressed=true] span { text-decoration:underline;text-underline-offset:3px }
+.streetbook #stamp { font:.82rem/1.45 ui-monospace,monospace; color:#38595a; margin-bottom:0 }
+.streetbook #controls p { max-width:none }
+.streetbook #years { position:relative; margin-block:.5rem }
+.streetbook #years button { background:#f4f6ef; color:#234962; border-color:#dde5e2 }
+.streetbook #years button:is(.first-year,.second-year) { color:#fff; background:#9a4227 }
+.streetbook #years button.second-year { background:#206451 }
+.streetbook #years button:hover { border-color:currentColor }
+.streetbook #years button:focus-visible { outline-offset:-3px; outline:3px solid #ed822f; box-shadow:none }
+.streetbook #years button i { background:currentColor; opacity:.9 }
+.streetbook #years button strong { font-size:.85rem }
+.streetbook #count { scroll-margin-top:1rem }
+.streetbook #return { margin:0 0 .6rem }
+.streetbook #blocks article { border-top-color:#284f62 }
+.streetbook .pair > div { padding:.65rem; background:#fff3e8 }
+.streetbook .pair > div + div { background:#eff9f4 }
+.streetbook .pair .tag { background:#9a4227; color:white }
+.streetbook .pair > div + div .tag { background:#206451 }
+.streetbook #blocks h3 {font:700 1.23rem/1.35 ui-monospace,monospace;letter-spacing:0}
+.streetbook #blocks summary { cursor:pointer; padding:.65rem 0; color:#124f48; font-weight:650 }
+.streetbook #blocks details > div { margin:.55rem 0 }
+@media(max-width:895px) {
+  .streetbook .fields:not(.years-picker) { grid-template-columns:1fr 1fr }
+  .streetbook .fields:not(.years-picker) label:last-child { grid-column:1/-1 }
+  .streetbook #address-stats { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .streetbook .intro {font-size:.98rem}
+  .streetbook .sign {padding-right:.4rem}
+  .streetbook header nav {margin-bottom:0}
+}
+@media(max-width:720px) {
+  .streetbook .storefront { display:block; position:relative }
+  .streetbook .scene { position:absolute; width:29%; right:0; top:.35rem }
+  .streetbook .sign {padding:.6rem 0 .75rem}
+  .streetbook .kicker {font-size:clamp(.58rem,1.95vw,.79rem);letter-spacing:.02em}
+  .streetbook h1 {font-size:clamp(1.75rem,7.65vw,3.4rem);max-width:67%;margin-bottom:.65rem}
+  .streetbook .intro {padding-top:.4rem}
+  .streetbook header nav {font-size:.8rem;gap:.3rem .7rem}
+  .streetbook .years-picker {grid-template-columns:1fr auto 1fr}
+  .streetbook .years-picker label:last-child {grid-column:1/-1}
+  .streetbook #examples {display:grid; grid-template-columns:1fr 1fr}
+  .streetbook #examples button {font-size:.77rem; padding-inline:.2rem; letter-spacing:0}
+  .streetbook .settings {gap:.4rem .75rem}
+  .streetbook .settings label {width:100%}
+  .streetbook .row button {min-height:44px}
+  .streetbook .pair {gap:.38rem}
+  .streetbook .pair > div {padding:.45rem}
+  .streetbook #blocks article {padding:.65rem}
+  .streetbook #blocks .record {font-size:.92rem}
+  .streetbook #address-stats button {flex-direction:column;align-items:start;font-size:.85rem;padding:.55rem}
+}
+@media(max-width:520px) {
+  .streetbook header .frame {column-gap:.55rem}
+  .streetbook header nav:first-child {display:grid;gap:.1rem}
+  .streetbook header nav[aria-label="Common uses"] a {padding-inline:.5rem}
+  .streetbook .fields:not(.years-picker) { grid-template-columns:minmax(0,1fr) }
+  .streetbook .years-picker {grid-template-columns:1fr 1fr}
+  .streetbook #swap {grid-column:1/-1;grid-row:2}
+  .streetbook #controls {padding:.8rem}
+}
+@media print {
+  .streetbook header {background:white}
+  .streetbook .scene {display:none}
+  .streetbook .storefront {display:block}
+  .streetbook #address-stats button {display:block}
+}

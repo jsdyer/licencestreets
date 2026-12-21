@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 242" fill="none">
+  <defs>
+    <pattern id="windows" width="13" height="14" patternUnits="userSpaceOnUse">
+      <rect width="13" height="14" fill="#658c9b"/>
+      <rect x="3" y="2" width="7" height="8" fill="#b5d8d5"/>
+    </pattern>
+    <pattern id="upper" width="40" height="48" patternUnits="userSpaceOnUse" y="85">
+      <rect width="40" height="48" fill="#c4563b"/>
+      <rect x="7" y="6" width="25" height="33" fill="#ffe4b5"/>
+      <rect x="10" y="9" width="19" height="27" fill="#173d56"/>
+      <path d="M11 20H29M20 8V35" stroke="#fac78f" stroke-width="2"/>
+      <rect x="5" y="39" width="29" height="3" fill="#7e352a"/>
+    </pattern>
+    <pattern id="shade" width="19" height="24" patternUnits="userSpaceOnUse">
+      <rect width="19" height="24" fill="#fff3d0"/>
+      <rect width="9.5" height="24" fill="#d84232"/>
+    </pattern>
+    <pattern id="book" width="29" height="18" patternUnits="userSpaceOnUse">
+      <rect width="28" height="17" fill="#f4ce75"/>
+      <path d="M3 0V18M15 1V17M24 4V17" stroke="#bf4029" stroke-width="4"/>
+      <path d="M8 4V16M19 3V15" stroke="#478c8d" stroke-width="3"/>
+    </pattern>
+    <g id="tree">
+      <path d="M0 0V-75" stroke="#492d30" stroke-width="6"/>
+      <ellipse cy="-82" rx="18" ry="37" fill="#216758"/>
+      <ellipse cx="-6" cy="-90" rx="12" ry="29" fill="#5a9a67"/>
+      <path d="M0 -43V-83M0 -55L9 -67M0 -63L-10 -76" stroke="#252d34" stroke-width="3"/>
+    </g>
+  </defs>
+  <circle cx="341" cy="76" r="68" fill="#ffe2a2"/>
+  <path d="M35 148L129 64L153 78L232 14L279 64L309 49L373 106L430 51L496 129V178H35Z" fill="#6689a4"/>
+  <path d="M129 64L153 78L232 14L279 64L228 38L203 64L209 45L160 86ZM430 51L461 88L424 69L402 91Z" fill="#fffbdf"/>
+  <path d="M92 155L166 90L184 99L201 86L245 111L305 69L351 94L382 83L440 126V180H92Z" fill="#3c6980"/>
+  <path d="M99 174V110H123V75H147V112H164V53H192V128H220V104H333V90H349V56H387V106H407V81H444V184Z" fill="url(#windows)"/>
+  <path d="M363 58V44H374V58M375 44V24" stroke="#658c9b" stroke-width="4"/>
+  <path d="M36 39H145M63 32H105M433 31H501" stroke="#fff9dc" stroke-width="5" stroke-linecap="round"/>
+  <path d="M0 219H519V229H0Z" fill="#869598"/>
+  <path d="M0 229H520V242H0Z" fill="#244353"/>
+  <path d="M15 236H503" stroke="#fff3d0" stroke-width="3" stroke-dasharray="30 23"/>
+  <g stroke="#203849" stroke-width="3">
+    <path d="M47 125H177V218H47Z" fill="#f0b654"/>
+    <path d="M44 121H177V130H44ZM54 172H161V218H54Z" fill="#16354c"/>
+    <path d="M61 174H107V205H61ZM116 174H143V217H116Z" fill="#ffde88"/>
+    <path d="M45 151H173L180 171H40Z" fill="url(#shade)"/>
+    <path d="M174 83H324V218H174Z" fill="url(#upper)"/>
+    <path d="M169 76H329V85H169Z" fill="#ffda9a"/>
+    <path d="M169 133H329V161H169Z" fill="#17354d"/>
+    <path d="M183 167H316V212H183Z" fill="#244957"/>
+    <path d="M227 165H264V218H227Z" fill="#f7deae"/>
+    <path d="M235 171H256V198H235Z" fill="#3f7586"/>
+    <rect x="324" y="108" width="135" height="110" fill="#519994"/>
+    <path d="M319 101H464V111H319Z" fill="#2f596f"/>
+    <rect x="337" y="158" width="112" height="59" fill="#fff3c0"/>
+    <path d="M380 158V218M409 158V218"/>
+    <path d="M323 140H460L467 158H317Z" fill="#de673a"/>
+  </g>
+  <path d="M78 190H91V196Q86 203 78 196ZM90 191Q99 191 90 196" fill="#96392e" stroke="#96392e" stroke-width="1.6"/>
+  <path d="M82 187Q77 185 81 181M88 187Q83 185 87 181" stroke="#943929" stroke-linecap="round" stroke-width="1.8"/>
+  <path d="M185 170H221V206H185ZM269 170H314V206H269Z" fill="url(#book)"/>
+  <path d="M348 203V185H369V203ZM418 203V187H438V203Z" fill="#49868a"/>
+  <path d="M347 185Q357 170 370 185ZM418 187Q427 168 438 187Z" fill="#377058"/>
+  <path d="M355 189V178M366 188V173M425 191V173M432 188V179" stroke="#367657" stroke-width="2"/>
+  <g fill="#db5539">
+    <circle cx="355" cy="178" r="5"/><circle cx="366" cy="173" r="5"/><circle cx="425" cy="173" r="5"/><circle cx="432" cy="179" r="5"/>
+  </g>
+  <g font-family="sans-serif" font-weight="900" text-anchor="middle" letter-spacing="3">
+    <text x="108" y="146" font-size="16" fill="#1f3444">CAFÉ</text>
+    <text x="249" y="154" font-size="18" fill="#ffefbc">BOOKS</text>
+    <text x="393" y="132" font-size="15" fill="#112e3b">FLORIST</text>
+  </g>
+  <use href="#tree" x="28" y="218"/><use href="#tree" x="479" y="218"/>
+  <path d="M159 218V74" stroke="#25394b" stroke-width="5"/>
+  <rect x="69" y="75" width="102" height="27" rx="4" fill="#186853" stroke="#fcffdc" stroke-width="2"/>
+  <text x="120" y="94" text-anchor="middle" font-family="sans-serif" fill="#fff" font-size="15" font-weight="bold">Vancouver</text>
+  <path d="M303 218V176" stroke="#32374b" stroke-width="5"/>
+  <circle cx="303" cy="177" r="13" fill="#ae392b" stroke="#fffcdf" stroke-width="2"/>
+  <path d="M295 177H311" stroke="white" stroke-width="4"/>
+</svg>

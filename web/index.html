@@ -13,24 +13,29 @@
     <script type="module" src="./app.mjs"></script>
     {{VISIT_COUNTER}}
   </head>
-  <body data-tool-id="{{TOOL_ID}}">
+  <body class="streetbook" data-tool-id="{{TOOL_ID}}">
     <a class="skip" href="#main">Skip to content</a>
     <header>
       <div class="frame">
         <nav>
           <a href="https://coolcode.ca/">← CoolCode.ca</a
-          ><a href="{{SOURCE_URL}}">Code and methods ↗</a>
+          ><a href="{{SOURCE_URL}}">Code and methods</a>
         </nav>
         <!-- common-use-links -->
-        <div class="kicker">Street directory · Vancouver</div>
-        <h1><img src="./mark.svg" alt="" width="54" height="54" />{{TITLE}}</h1>
-        <p class="intro">{{DESCRIPTION}}</p>
-        {{COMMITMENTS}}
+        <div class="storefront">
+          <div class="sign">
+            <div class="kicker">Vancouver / Street directory</div>
+            <h1>{{TITLE}}</h1>
+            <p class="intro">{{DESCRIPTION}}</p>
+            {{COMMITMENTS}}
+          </div>
+          <img class="scene" src="./storefronts.svg" alt="" width="520" height="242" />
+        </div>
       </div>
     </header>
     <main id="main" class="frame">
       <div id="error" role="alert"></div>
-      <section>
+      <section id="controls" aria-label="Compare licence years">
         <div class="fields">
           <label
             >Find a street<input
@@ -45,8 +50,9 @@
               placeholder="Try coffee or #123 for an exact number"
           /></label>
         </div>
-        <div class="fields">
+        <div class="fields years-picker">
           <label>First year<select id="a"></select></label
+          ><button type="button" id="swap">Swap years</button
           ><label>Second year<select id="b"></select></label
           ><label
             >Recorded status<select id="status">
@@ -54,12 +60,27 @@
             </select></label
           >
         </div>
-        <div id="examples" class="row"></div>
+        <div id="examples" class="row" aria-label="Example streets"></div>
+        <div id="address-stats" role="group" aria-label="Filter addresses by year" hidden>
+          <button id="all" data-view=""></button>
+          <button id="first" data-view="first"></button>
+          <button id="both" data-view="both"></button>
+          <button id="second" data-view="second"></button>
+        </div>
+        <p class="fine">Each address counts once, including all its units. Choose a count to see those addresses. A missing row alone cannot establish a closure.</p>
         <p id="stamp" role="status"></p>
       </section>
       <section>
         <h2 id="title">Licence rows by year</h2>
-        <div id="years"></div>
+        <div class="row settings">
+          <label for="target">Choose what the bars set</label>
+          <select id="target">
+            <option value="b">Second year</option>
+            <option value="a">First year</option>
+          </select>
+          <button id="jump" type="button">See addresses ↓</button>
+        </div>
+        <div id="years" aria-label="Matching rows by licence year"></div>
         <p>
           <a
             id="history"
@@ -68,8 +89,7 @@
           >
         </p>
         <p>
-          Pick a bar to set the second year. Bar heights count matching licence
-          rows. Scroll across the years on a small screen.
+          Each bar counts matching licence rows. Choose a bar to set the selected year. Scroll across the years, or use the arrow keys to move between bars.
         </p>
       </section>
       <div class="row">
@@ -83,7 +103,8 @@
           </select></label
         ><button id="reset">Clear business and status filters</button>
       </div>
-      <h2 id="count" aria-live="polite"></h2>
+      <h2 id="count" aria-live="polite" tabindex="-1"></h2>
+      <button id="return" type="button" hidden>Back to address list</button>
       <div id="blocks"></div>
       <button id="more">Show more addresses</button>
       <section>

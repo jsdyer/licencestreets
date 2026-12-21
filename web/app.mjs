@@ -31,7 +31,8 @@ Promise.all([data(), data("config.json"), data("data/status.json")])
       street = "",
       rows = [],
       ticket = 0,
-      limit = 20;
+      limit = 20,
+      back = null;
     for (let y of years) {
       opt(a, y);
       opt(b, y);
@@ -73,6 +74,9 @@ Promise.all([data(), data("config.json"), data("data/status.json")])
       $("title").textContent = "Licence rows by year";
       street = "";
       rows = [];
+      back = null;
+      $("address-stats").hidden = $("return").hidden = $("more").hidden = true;
+      $("jump").disabled = true;
       if (!key) return;
       let [, bucket] = doc.streets.find((x) => x[0] === key),
         res = await fetch("./data/" + bucket + ".bin");
@@ -109,6 +113,10 @@ Promise.all([data(), data("config.json"), data("data/status.json")])
         el("small", r[6] + " · ", link(r[5], source(r[7]))),
       );
     }
+    function showResults() {
+      $("count").focus({ preventScroll: true });
+      $("count").scrollIntoView({ block: "start" });
+    }
     function draw(reset = true) {
       if (!street) return;
       if (reset) limit = 20;
@@ -139,18 +147,25 @@ Promise.all([data(), data("config.json"), data("data/status.json")])
             z = btn(
               "",
               () => {
-                b.value = y;
+                $($("target").value).value = y;
                 draw();
+                $("years").querySelector('[data-year="' + y + '"]').focus({preventScroll: true});
               },
               a.value === y || b.value === y,
             ),
             col = el("i");
           col.style.height = (100 * n) / max + "px";
+          z.dataset.year = y;
+          z.classList.toggle("first-year", y === a.value);
+          z.classList.toggle("second-year", y === b.value);
           z.append(el("small", num(n)), col, el("strong", y));
           z.setAttribute("aria-label", y + " · " + n + " matching rows");
           return z;
         }),
       );
+      const chosen = $("years").querySelector('[data-year="' + $($("target").value).value + '"]');
+      if (chosen && reset)
+        $("years").scrollLeft = chosen.offsetLeft - ($("years").clientWidth - chosen.offsetWidth) / 2;
       const history = $("history");
       const params = new URLSearchParams({ drawer: "streets" });
       if (c.chartStreets.includes(street)) {
@@ -163,7 +178,24 @@ Promise.all([data(), data("config.json"), data("data/status.json")])
           " licence rows with another street in Data Drawer";
       } else history.textContent = "Compare 60 selected streets in Data Drawer";
       history.href = "https://coolcode.ca/datadrawer/?" + params + "#explore";
-      let groups = M.group(hits, +a.value, +b.value, f.value);
+      const all = M.group(hits, +a.value, +b.value, "");
+      const counts = M.addressCounts(all);
+      const labels = {
+        all: "All addresses",
+        first: a.value + " only",
+        both: a.value === b.value ? "In " + a.value : "In both years",
+        second: b.value + " only",
+      };
+      $("address-stats").hidden = false;
+      for (const button of $("address-stats").children) {
+        const key = button.id;
+        button.replaceChildren(el("strong", num(counts[key])), el("span", labels[key]));
+        button.setAttribute("aria-pressed", String(f.value === button.dataset.view));
+        button.hidden = a.value === b.value && ["first", "second"].includes(key);
+      }
+      $("jump").disabled = false;
+      $("return").hidden = !back || !needle.startsWith("#");
+      let groups = f.value ? M.group(hits, +a.value, +b.value, f.value) : all;
       if (needle.startsWith("#") && !groups.length && !f.value && hits.length)
         groups = [[hits[0][1], [[], []]]];
       $("count").textContent =
@@ -190,11 +222,14 @@ Promise.all([data(), data("config.json"), data("data/status.json")])
           address.onclick = (ev) => {
             if (ev.ctrlKey || ev.metaKey) return;
             ev.preventDefault();
+            if (!q.value.trim().startsWith("#"))
+              back = {q:q.value, status:st.value, filter:f.value, limit, address:h};
             q.value = "#" + h;
             st.value = f.value = "";
             draw();
-            $("count").scrollIntoView();
+            showResults();
           };
+          address.dataset.house = h;
           return el(
             "article",
             el("h3", address),
@@ -230,11 +265,46 @@ Promise.all([data(), data("config.json"), data("data/status.json")])
       f.onchange =
       q.oninput =
         () => draw();
+    $("swap").onclick = () => {
+      [a.value,b.value] = [b.value,a.value];
+      draw();
+    };
+    $("jump").onclick = showResults;
+    $("return").onclick = () => {
+      if (!back) return;
+      const {q:term,status,filter,limit:amount,address} = back;
+      back = null;
+      q.value = term;
+      st.value = status;
+      f.value = filter;
+      limit = amount;
+      draw(false);
+      const item = [...$("blocks").querySelectorAll("[data-house]")].find(x=>x.dataset.house===address);
+      if (item) item.focus();
+      else showResults();
+    };
+    $("years").onkeydown = (event) => {
+      const list = [...$("years").children];
+      const i = list.indexOf(event.target);
+      if (i < 0) return;
+      const dest = {ArrowLeft:i-1, ArrowRight:i+1, Home:0, End:list.length-1}[event.key];
+      if (typeof dest !== "number") return;
+      event.preventDefault();
+      list[dest]?.focus();
+    };
+    $("target").onchange = () => draw(false);
+    for (const button of $("address-stats").children)
+      button.onclick = () => {
+        f.value = button.dataset.view;
+        draw();
+        showResults();
+      };
     $("more").onclick = () => {
       limit += 20;
       draw(false);
     };
     $("reset").onclick = () => {
+      back = null;
       q.value = f.value = st.value = "";
       draw();
     };
@@ -242,7 +312,7 @@ Promise.all([data(), data("config.json"), data("data/status.json")])
       if (doc.streets.some((x) => x[0] === name))
         $("examples").append(
           btn(name, () => {
-            $("search").value = q.value = "";
+            $("search").value = q.value = f.value = "";
             options("");
             sel.value = name;
             load().catch(fail);

@@ -40,3 +40,11 @@ export function find(streets, text) {
         Number(norm(b[0]) === q) - Number(norm(a[0]) === q) || b[2] - a[2],
     );
 }
+
+// Count distinct house numbers, keeping all units at one address together.
+export function addressCounts(groups) {
+  const counts = { all: groups.length, first: 0, both: 0, second: 0 };
+  for (const [, [first, second]] of groups)
+    counts[first.length ? (second.length ? "both" : "first") : "second"]++;
+  return counts;
+}
